@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "AI Mini IDS – API Collection",
+    "_postman_id": "ai-mini-ids-v1",
+    "description": "Complete API tests for the AI Log-Based Intrusion Detection System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Upload Log File",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/upload-log",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "sample_logs/access.log" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Run Detection",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/detect"
+      }
+    },
+    {
+      "name": "Run Detection (Retrain)",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/detect?retrain=true",
+          "query": [{ "key": "retrain", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "Get Alerts",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/alerts"
+      }
+    },
+    {
+      "name": "Get Alerts (limit=10)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/alerts?limit=10",
+          "query": [{ "key": "limit", "value": "10" }]
+        }
+      }
+    },
+    {
+      "name": "Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/stats"
+      }
+    },
+    {
+      "name": "Blacklisted IPs",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/blacklist"
+      }
+    },
+    {
+      "name": "Prometheus Metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/metrics"
+      }
+    }
+  ]
+}
